@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С днём рождения, моя принцесса ❤</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29C7 22 3 16.5 3 11.5 3 7.4 6.2 4.5 9.8 4.5c2.6 0 5 1.5 6.2 3.8 1.2-2.3 3.6-3.8 6.2-3.8 3.6 0 6.8 2.9 6.8 7 0 5-4 10.5-13 17.5z' fill='%23e05a8c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff8f3;
+  --blush:#ffe9f0;
+  --rose:#e05a8c;
+  --rose-deep:#b83a6c;
+  --rose-soft:#f7c4d8;
+  --gold:#f0b44c;
+  --leaf:#79b07e;
+  --ink:#5b3346;
+  --card:#fffdfb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:'PT Serif',Georgia,'Times New Roman',serif;
+  color:var(--ink);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C6 16 3 12.5 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.5-3 7-9 12z' fill='%23f7c4d8' fill-opacity='0.16'/%3E%3C/svg%3E"),
+    radial-gradient(900px 500px at 15% -10%, #ffe3ee 0%, transparent 60%),
+    radial-gradient(800px 500px at 110% 20%, #fff0d9 0%, transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, #ffe6ef 0%, transparent 60%),
+    linear-gradient(165deg,#fff6f0 0%,#ffe9f1 48%,#fff3e6 100%);
+  overflow-x:hidden;
+}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:18px 16px 70px}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dots{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dot{width:11px;height:10px;background:#f3c6d8;position:relative;transform:rotate(-45deg);transition:transform .3s,background .3s}
+.dot::before,.dot::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:inherit}
+.dot::before{top:-6px;left:0}
+.dot::after{left:6px;top:0}
+.dot.on{background:var(--rose);transform:rotate(-45deg) scale(1.25)}
+.dot.done{background:#f0a8c4}
+.sound-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid #ffd0e0;background:rgba(255,253,251,.9);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(184,58,108,.14);
+}
+.sound-btn svg{width:20px;height:20px;fill:var(--rose-deep)}
+.sound-btn.off svg{fill:#c9a3b4}
+
+/* ---------- stages ---------- */
+.stage{display:none}
+.stage.active{display:block;animation:rise .55s ease}
+@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+.card{
+  background:var(--card);border:1px solid #ffd9e6;border-radius:26px;
+  box-shadow:0 18px 50px rgba(184,58,108,.16), inset 0 0 0 6px rgba(255,255,255,.55);
+  padding:32px 26px 26px;position:relative;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.75),transparent 42%);
+}
+.card .eyebrow{
+  font-family:'Caveat',cursive;font-size:22px;color:var(--rose-deep);margin:0 0 6px;
+}
+.card h2{font-family:'Caveat',cursive;font-weight:700;font-size:37px;line-height:1.15;margin:0 0 14px;color:var(--rose-deep)}
+.card p{font-size:17px;line-height:1.75;margin:0 0 14px}
+.card p:last-of-type{margin-bottom:6px}
+
+/* decorative flowers in card corners */
+.deco{position:absolute;pointer-events:none;opacity:.9}
+.deco.tl{top:-14px;left:-12px;animation:sway 4.5s ease-in-out infinite}
+.deco.br{bottom:-16px;right:-10px;animation:sway 5.2s ease-in-out infinite reverse}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+
+/* ---------- cover ---------- */
+.cover{text-align:center;padding-top:14px}
+.cover .kicker{font-family:'Caveat',cursive;font-size:24px;color:var(--rose-deep);margin:0}
+.cover h1{
+  font-family:'Caveat',cursive;font-weight:700;
+  font-size:clamp(40px,9vw,58px);line-height:1.1;margin:8px 0 4px;
+  background:linear-gradient(120deg,#b83a6c 10%,#e05a8c 45%,#f0a04c 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.big-age{
+  font-family:'Caveat',cursive;font-weight:700;font-size:clamp(64px,16vw,104px);color:var(--rose);
+  line-height:1;margin:6px 0 2px;text-shadow:0 6px 24px rgba(224,90,140,.25);
+}
+.big-age small{display:block;font-size:22px;color:var(--rose-deep);font-family:'PT Serif',serif;font-style:italic;margin-top:2px}
+.bouquet{width:min(280px,70%);margin:10px auto 4px;display:block}
+.float-heart{position:absolute;font-size:22px;opacity:.85;animation:floatUp 6s ease-in-out infinite;pointer-events:none}
+@keyframes floatUp{0%{transform:translateY(10px) scale(.8)}100%{transform:translateY(-70px) scale(1.15)}}
+
+/* ---------- buttons ---------- */
+.actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
+.btn{
+  font-family:'Caveat',cursive;font-weight:700;font-size:24px;cursor:pointer;border:none;
+  color:#fff;padding:12px 30px;border-radius:999px;
+  background:linear-gradient(135deg,#ec6f9d 0%,#d64a80 100%);
+  box-shadow:0 12px 28px rgba(214,74,128,.35);
+  transition:transform .18s,box-shadow .18s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(214,74,128,.42)}
+.btn:active{transform:scale(.97)}
+.btn.primary{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 12px 28px rgba(214,74,128,.35)}50%{box-shadow:0 12px 38px rgba(214,74,128,.6)}}
+.btn.ghost{
+  background:transparent;color:var(--rose-deep);box-shadow:none;border:1.5px solid var(--rose-soft);font-size:20px;padding:8px 22px;
+}
+.btn.ghost:hover{background:#fff0f5}
+.kiss-btn{
+  font-family:'Caveat',cursive;font-weight:600;font-size:20px;cursor:pointer;
+  background:#fff0f5;color:var(--rose-deep);border:1.5px solid var(--rose-soft);
+  padding:8px 20px;border-radius:999px;transition:transform .18s;
+}
+.kiss-btn:hover{transform:scale(1.05)}
+.hint{font-size:13px;color:#a8748c;font-style:italic;margin:10px 0 0;text-align:center}
+
+/* wish chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.chip{
+  font-size:14.5px;padding:8px 15px;border-radius:999px;background:#fff0f5;border:1.5px solid #ffd0e0;
+  cursor:pointer;color:var(--rose-deep);transition:transform .2s,background .2s;user-select:none;
+}
+.chip:hover{transform:translateY(-2px)}
+.chip.lit{background:linear-gradient(135deg,#ffe0ec,#fff2d8);border-color:var(--gold);color:#9a5b16}
+
+/* ---------- finale / cake ---------- */
+.cake-wrap{display:flex;justify-content:center;margin:6px 0 10px}
+.cake{width:min(320px,84%)}
+.flame{transform-origin:bottom center;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1) translateX(0)}to{transform:scaleY(1.18) translateX(1.5px)}}
+.candles.out .flame{opacity:0;animation:none}
+.smoke{opacity:0;transition:opacity .4s}
+.candles.out .smoke{opacity:.85;animation:smokeUp 2.4s ease-out forwards}
+@keyframes smokeUp{from{transform:translateY(0);opacity:.8}to{transform:translateY(-26px);opacity:0}}
+.finale-msg{display:none;text-align:center}
+.finale-msg.show{display:block;animation:rise .6s ease}
+.finale-msg h2{font-size:clamp(32px,8vw,44px)}
+.kiss-cloud{font-size:26px;letter-spacing:6px;margin-top:8px}
+
+/* particles */
+.particle{position:fixed;z-index:50;pointer-events:none}
+.kiss-p{font-size:26px}
+.confetti-p{width:9px;height:14px;border-radius:3px}
+
+/* footer */
+.foot{margin-top:30px;text-align:center;font-family:'Caveat',cursive}
+.foot-hearts{font-size:20px;letter-spacing:8px;filter:drop-shadow(0 3px 6px rgba(224,90,140,.25))}
+.foot p{font-size:25px;color:var(--rose-deep);margin:8px 0 0}
+.grad-name{
+  font-weight:700;font-size:28px;
+  background:linear-gradient(95deg,#e01f3f 0%,#ef4d78 45%,#ff8fb8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ===== rich decorations ===== */
+.bunting{display:block;width:min(600px,94%);margin:2px auto 4px;overflow:visible}
+.flag{animation:flagSway 3s ease-in-out infinite alternate;transform-origin:top center}
+.flag:nth-child(even){animation-delay:.6s}
+@keyframes flagSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+.sky-stars span{position:fixed;z-index:0;pointer-events:none;color:#f6c453;font-size:15px;opacity:.75;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.75)}50%{transform:scale(1.15)}}
+
+.stage-num{
+  position:absolute;top:-14px;left:22px;z-index:2;
+  background:linear-gradient(135deg,#ec6f9d,#d64a80);color:#fff;
+  font-family:'Caveat',cursive;font-weight:700;font-size:17px;line-height:1;
+  padding:6px 15px;border-radius:999px;box-shadow:0 8px 18px rgba(214,74,128,.35);
+}
+
+.flourish{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px 0 2px}
+.flourish svg{width:24px;height:24px}
+
+.balloons{position:relative;height:0}
+.balloon{position:absolute;top:-26px;font-size:32px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(184,58,108,.18))}
+.balloon.b1{left:4%;animation-delay:0s}
+.balloon.b2{left:46%;animation-delay:1.2s;font-size:28px}
+.balloon.b3{right:4%;animation-delay:2.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+.cover .sparkle-row{letter-spacing:10px;color:#f0b44c;font-size:18px;margin:2px 0}
+.gift-row{display:flex;justify-content:center;gap:20px;font-size:32px;margin:4px 0 0}
+.gift-row span{display:inline-block;animation:bob 3.4s ease-in-out infinite}
+.gift-row span:nth-child(2){animation-delay:.9s}
+.gift-row span:nth-child(3){animation-delay:1.7s}
+
+.gifts{width:min(250px,72%);display:block;margin:0 auto 2px}
+.cake{filter:drop-shadow(0 12px 20px rgba(214,74,128,.18))}
+
+.chip.lit{animation:chipPop .35s ease}
+@keyframes chipPop{50%{transform:scale(1.12)}}
+.bouquet{cursor:pointer}
+
+.side-flower{position:fixed;bottom:18px;z-index:0;opacity:.5;pointer-events:none;animation:bob 5s ease-in-out infinite}
+@media (max-width:820px){.side-flower{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media (max-width:420px){
+  .card{padding:24px 18px 20px}
+  .card p{font-size:16px}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<svg class="bunting" viewBox="0 0 600 56" aria-hidden="true">
+  <path d="M4 10 Q150 44 300 20 Q450 44 596 12" stroke="#e8a7c2" stroke-width="2.5" fill="none"/>
+  <path class="flag" d="M40 14 l15 28 l15 -28 z" fill="#e05a8c"/>
+  <path class="flag" d="M95 18 l15 28 l15 -28 z" fill="#f0b44c"/>
+  <path class="flag" d="M150 24 l15 28 l15 -28 z" fill="#79b07e"/>
+  <path class="flag" d="M205 26 l15 28 l15 -28 z" fill="#f79fb9"/>
+  <path class="flag" d="M260 22 l15 28 l15 -28 z" fill="#ef7fa8"/>
+  <path class="flag" d="M315 20 l15 28 l15 -28 z" fill="#f0b44c"/>
+  <path class="flag" d="M370 24 l15 28 l15 -28 z" fill="#e05a8c"/>
+  <path class="flag" d="M425 28 l15 28 l15 -28 z" fill="#79b07e"/>
+  <path class="flag" d="M480 22 l15 28 l15 -28 z" fill="#f79fb9"/>
+  <path class="flag" d="M535 16 l15 28 l15 -28 z" fill="#ef7fa8"/>
+</svg>
+
+<div class="sky-stars" aria-hidden="true">
+  <span style="left:8%;top:14%;animation-delay:0s">✦</span>
+  <span style="left:22%;top:52%;animation-delay:.7s">✧</span>
+  <span style="left:88%;top:20%;animation-delay:1.2s">✦</span>
+  <span style="left:78%;top:62%;animation-delay:.4s">✧</span>
+  <span style="left:14%;top:78%;animation-delay:1.8s">✧</span>
+  <span style="left:92%;top:82%;animation-delay:.9s">✦</span>
+  <span style="left:48%;top:8%;animation-delay:2.1s">✧</span>
+  <span style="left:60%;top:88%;animation-delay:1.5s">✦</span>
+</div>
+
+<svg class="side-flower" style="left:14px;bottom:70px" width="54" height="54" aria-hidden="true"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+<svg class="side-flower" style="right:14px;bottom:130px;animation-delay:1.4s" width="48" height="48" aria-hidden="true"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+
+<!-- SVG symbols: flowers -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="f-rose">
+      <ellipse cx="32" cy="16" rx="9" ry="12" fill="#ef7fa8"/>
+      <ellipse cx="44" cy="26" rx="9" ry="12" fill="#e85d8f" transform="rotate(55 44 26)"/>
+      <ellipse cx="39" cy="42" rx="9" ry="12" fill="#ef7fa8" transform="rotate(115 39 42)"/>
+      <ellipse cx="25" cy="42" rx="9" ry="12" fill="#e85d8f" transform="rotate(245 25 42)"/>
+      <ellipse cx="20" cy="26" rx="9" ry="12" fill="#f49cbc" transform="rotate(305 20 26)"/>
+      <circle cx="32" cy="30" r="8" fill="#c23a6b"/>
+      <circle cx="32" cy="30" r="3.5" fill="#f6c1d6"/>
+    </g>
+    <g id="f-tulip">
+      <path d="M32 8 C22 18 22 34 32 40 C42 34 42 18 32 8Z" fill="#f0b44c"/>
+      <path d="M32 8 C27 20 28 32 32 40 C36 32 37 20 32 8Z" fill="#e89a2e"/>
+      <path d="M14 52 Q32 38 50 52 L46 58 Q32 48 18 58 Z" fill="#79b07e"/>
+    </g>
+    <g id="f-daisy">
+      <g fill="#fff" stroke="#ffd0e0" stroke-width="1">
+        <ellipse cx="32" cy="14" rx="6" ry="11"/>
+        <ellipse cx="45" cy="23" rx="6" ry="11" transform="rotate(60 45 23)"/>
+        <ellipse cx="40" cy="39" rx="6" ry="11" transform="rotate(120 40 39)"/>
+        <ellipse cx="24" cy="39" rx="6" ry="11" transform="rotate(240 24 39)"/>
+        <ellipse cx="19" cy="23" rx="6" ry="11" transform="rotate(300 19 23)"/>
+      </g>
+      <circle cx="32" cy="30" r="7" fill="#f0b44c"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="dots" id="dots"></div>
+    <button class="sound-btn" id="soundBtn" aria-label="Переключить звук" title="Звук">
+      <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    </button>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== Stage 0: cover ===== -->
+    <section class="stage active" data-stage="0">
+      <div class="card cover">
+        <div class="balloons" aria-hidden="true">
+          <span class="balloon b1">🎈</span>
+          <span class="balloon b2">🎈</span>
+          <span class="balloon b3">🎈</span>
+        </div>
+        <span class="float-heart" style="left:8%;top:24%;animation-delay:0s">💗</span>
+        <span class="float-heart" style="right:10%;top:34%;animation-delay:1.4s">🌸</span>
+        <span class="float-heart" style="left:16%;bottom:20%;animation-delay:2.6s">💖</span>
+        <span class="float-heart" style="right:18%;bottom:28%;animation-delay:.8s">✨</span>
+        <p class="kicker">Открытка-сюрприз для самого дорогого человека</p>
+        <div class="sparkle-row">✨ 🌟 ✨</div>
+        <h1>С днём рождения,<br>моя принцесса ❤</h1>
+        <div class="big-age">14<small>лет — и впереди целый мир</small></div>
+        <svg class="bouquet" viewBox="0 0 260 210" aria-hidden="true">
+          <path d="M130 150 L96 60 M130 150 L130 46 M130 150 L164 62" stroke="#79b07e" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M112 118 q-22 -6 -30 -24 q26 0 34 16Z" fill="#79b07e"/>
+          <path d="M148 118 q22 -6 30 -24 q-26 0 -34 16Z" fill="#79b07e"/>
+          <g transform="translate(62,18) scale(1.15)"><use href="#f-rose" xlink:href="#f-rose"/></g>
+          <g transform="translate(99,-2) scale(1.25)"><use href="#f-tulip" xlink:href="#f-tulip"/></g>
+          <g transform="translate(138,20) scale(1.12)"><use href="#f-daisy" xlink:href="#f-daisy"/></g>
+          <path d="M112 150 q18 16 36 0 l-6 34 q-12 8 -24 0 Z" fill="#e05a8c"/>
+          <path d="M112 150 q18 16 36 0" stroke="#b83a6c" stroke-width="3" fill="none"/>
+        </svg>
+        <div class="gift-row" aria-hidden="true"><span>🎁</span><span>🧸</span><span>🎈</span></div>
+        <p class="hint" style="margin-top:8px">Нажми на букетик — он рассыплется лепестками 🌸</p>
+        <div class="actions">
+          <button class="btn primary" data-next>Нажми, чтобы продолжить 💐</button>
+          <p class="hint">Открытка листается по шагам — нажимай на кнопку</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 1: wishes ===== -->
+    <section class="stage" data-stage="1">
+      <div class="card">
+        <svg class="deco tl" width="52" height="52" aria-hidden="true"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+        <svg class="deco br" width="46" height="46" aria-hidden="true"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+        <p class="eyebrow">Тёплые пожелания</p>
+        <h2>Вот тебе уже и 14 так что…</h2>
+        <p>Поздравляю тебя от всей души, моя хорошая. Это такой классный возраст, впереди у тебя столько всего интересного.</p>
+        <div class="chips" id="chips">
+          <span class="chip">Каждый день добрый 🌞</span>
+          <span class="chip">Друзья верные 🤝</span>
+          <span class="chip">Всё в школе получается 📚</span>
+          <span class="chip">Дома тепло и спокойно 🏡</span>
+          <span class="chip">Улыбки почаще 😊</span>
+          <span class="chip">Верь в себя — всё выйдет ✨</span>
+          <span class="chip">Мечты сбываются 🌟</span>
+          <span class="chip">Настроение — супер 💫</span>
+        </div>
+        <p>Желаю тебе всего самого хорошего. Чтобы каждый день был добрым, чтобы друзья были верные, чтобы в школе всё получалось, а дома всегда было тепло и спокойно. Чтобы ты улыбалась как можно чаще, а если и плакала — то только от радости. И всегда верь в себя, у тебя всё получится, правда.</p>
+        <div class="actions">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <button class="btn ghost" data-back>← Назад</button>
+            <button class="kiss-btn" data-kiss>Поцелуйчик 💋</button>
+            <button class="btn" data-next>Продолжить 💐</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 2: the meeting ===== -->
+    <section class="stage" data-stage="2">
+      <div class="card">
+        <svg class="deco br" width="48" height="48" aria-hidden="true"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+        <p class="eyebrow">Одна встреча, которая запомнилась</p>
+        <h2>Та самая встреча</h2>
+        <p>Мы виделись всего один раз, но знаешь, эта одна встреча мне запомнилась надолго. И с того дня я часто думаю о тебе. Каждое твоё сообщение поднимает мне настроение. Даже если день был не очень — напишешь ты, и всё становится лучше. Это странно, но это так.</p>
+        <div class="flourish" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+        </div>
+        <div class="actions">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <button class="btn ghost" data-back>← Назад</button>
+            <button class="kiss-btn" data-kiss>Поцелуйчик 💋</button>
+            <button class="btn" data-next>Продолжить 💐</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 3: closer soon ===== -->
+    <section class="stage" data-stage="3">
+      <div class="card">
+        <svg class="deco tl" width="48" height="48" aria-hidden="true"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+        <p class="eyebrow">Совсем скоро — снова вместе</p>
+        <h2>Хочу быть рядом чаще</h2>
+        <p>Иногда мне очень хочется, чтобы мы жили поближе. Чтобы можно было просто взять и погулять, но ничего, подождём, это не навсегда. Скоро мы обязательно увидимся снова, моя принцесса, и я очень жду этого момента.</p>
+        <div class="flourish" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+        </div>
+        <div class="actions">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <button class="btn ghost" data-back>← Назад</button>
+            <button class="kiss-btn" data-kiss>Поцелуйчик 💋</button>
+            <button class="btn" data-next>Продолжить 💐</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 4: you matter ===== -->
+    <section class="stage" data-stage="4">
+      <div class="card">
+        <svg class="deco br" width="50" height="50" aria-hidden="true"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+        <p class="eyebrow">Ты особенная для меня</p>
+        <h2>Спасибо, что ты есть</h2>
+        <p>Ты даже не представляешь, как много ты значишь для меня. Спасибо тебе просто за то, что ты есть. Спасибо, что общаешься со мной, что слушаешь и отвечаешь. Иногда мне кажется, что ты понимаешь меня лучше многих других людей, которые рядом. Ты особенная для меня, и я очень ценю, что ты есть в моей жизни.</p>
+        <div class="flourish" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+        </div>
+        <div class="actions">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <button class="btn ghost" data-back>← Назад</button>
+            <button class="kiss-btn" data-kiss>Поцелуйчик 💋</button>
+            <button class="btn" data-next>Продолжить 💐</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 5: the celebration ===== -->
+    <section class="stage" data-stage="5">
+      <div class="card">
+        <svg class="deco tl" width="46" height="46" aria-hidden="true"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+        <p class="eyebrow">Праздник сегодня</p>
+        <h2>Пусть этот день будет лучшим</h2>
+        <p>Пусть этот день рождения будет самым лучшим. Пусть родные и друзья поздравят тебя, а праздник запомнится надолго. Загадай сегодня всё что хочешь, потому что ты заслуживаешь всего самого хорошего в этом мире.</p>
+        <div class="flourish" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+        </div>
+        <div class="actions">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <button class="btn ghost" data-back>← Назад</button>
+            <button class="kiss-btn" data-kiss>Поцелуйчик 💋</button>
+            <button class="btn" data-next>Продолжить 💐</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 6: always on your side ===== -->
+    <section class="stage" data-stage="6">
+      <div class="card">
+        <svg class="deco br" width="50" height="50" aria-hidden="true"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+        <p class="eyebrow">Знай: я всегда рядом</p>
+        <h2>Я на твоей стороне</h2>
+        <p>Будь здоровой, будь счастливой, будь собой. И помни — я всегда рядом, ты всегда можешь мне написать, и я сразу отвечу. Что бы ни случилось — я на твоей стороне, всегда.</p>
+        <div class="flourish" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><use href="#f-rose" xlink:href="#f-rose"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-daisy" xlink:href="#f-daisy"/></svg>
+          <svg viewBox="0 0 64 64"><use href="#f-tulip" xlink:href="#f-tulip"/></svg>
+        </div>
+        <div class="actions">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <button class="btn ghost" data-back>← Назад</button>
+            <button class="kiss-btn" data-kiss>Поцелуйчик 💋</button>
+            <button class="btn" data-next>К торту 🎂</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stage 7: finale cake ===== -->
+    <section class="stage" data-stage="7">
+      <div class="card">
+        <p class="eyebrow" style="text-align:center">А теперь — загадай желание</p>
+        <h2 style="text-align:center">Тортик✨</h2>
+        <svg class="gifts" viewBox="0 0 220 96" aria-hidden="true">
+          <g>
+            <rect x="18" y="42" width="72" height="50" rx="7" fill="#f08fb2"/>
+            <rect x="12" y="30" width="84" height="16" rx="6" fill="#d64a80"/>
+            <rect x="48" y="30" width="12" height="62" fill="#f0b44c"/>
+            <circle cx="54" cy="24" r="7" fill="#f0b44c"/>
+            <circle cx="66" cy="24" r="7" fill="#f0b44c"/>
+          </g>
+          <g>
+            <rect x="132" y="50" width="68" height="42" rx="7" fill="#f7c4d8"/>
+            <rect x="126" y="38" width="80" height="15" rx="6" fill="#ef9fbe"/>
+            <rect x="158" y="38" width="11" height="54" fill="#79b07e"/>
+            <circle cx="163" cy="32" r="6" fill="#79b07e"/>
+            <circle cx="174" cy="32" r="6" fill="#79b07e"/>
+          </g>
+        </svg>
+        <div class="cake-wrap">
+          <svg class="cake" viewBox="0 0 320 272" role="img" aria-label="Праздничный торт со свечками и цифрой 14">
+            <ellipse cx="160" cy="240" rx="130" ry="14" fill="#f6d3e0"/>
+            <rect x="58" y="170" width="204" height="66" rx="12" fill="#f7a8c6"/>
+            <path d="M58 180 q16 -14 32 0 q16 14 32 0 q16 -14 32 0 q16 14 32 0 q16 -14 32 0 q16 14 32 0 q16 -10 28 -2 v-12 H58 Z" fill="#fff3f8"/>
+            <circle cx="100" cy="212" r="4" fill="#fff"/>
+            <circle cx="150" cy="220" r="4" fill="#fff"/>
+            <circle cx="205" cy="212" r="4" fill="#fff"/>
+            <rect x="92" y="110" width="136" height="58" rx="10" fill="#ffc7db"/>
+            <path d="M92 120 q14 -12 28 0 q14 12 28 0 q14 -12 28 0 q14 12 28 0 q14 -10 24 -2 v-10 H92 Z" fill="#fff6fa"/>
+            <circle cx="124" cy="150" r="3.5" fill="#e05a8c"/>
+            <circle cx="160" cy="156" r="3.5" fill="#e05a8c"/>
+            <circle cx="196" cy="150" r="3.5" fill="#e05a8c"/>
+            <line x1="160" y1="110" x2="160" y2="64" stroke="#f0b44c" stroke-width="3"/>
+            <text x="160" y="52" text-anchor="middle" font-family="Caveat, cursive" font-size="36" font-weight="700" fill="#e89a2e">14</text>
+            <g class="candles" id="candles">
+              <g>
+                <rect x="128" y="74" width="7" height="38" rx="3" fill="#fff"/>
+                <path d="M128 82 h7 M128 94 h7 M128 106 h7" stroke="#e05a8c" stroke-width="3"/>
+                <ellipse class="flame" cx="131.5" cy="66" rx="5" ry="9" fill="#ffb347"/>
+                <ellipse class="flame" cx="131.5" cy="68" rx="2.4" ry="4.5" fill="#ffe08a"/>
+                <path class="smoke" d="M131 60 q-5 -10 2 -18" stroke="#b9a8b0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect x="156.5" y="70" width="7" height="42" rx="3" fill="#fff"/>
+                <path d="M156.5 78 h7 M156.5 90 h7 M156.5 102 h7" stroke="#f0b44c" stroke-width="3"/>
+                <ellipse class="flame" cx="160" cy="62" rx="5" ry="9" fill="#ffb347"/>
+                <ellipse class="flame" cx="160" cy="64" rx="2.4" ry="4.5" fill="#ffe08a"/>
+                <path class="smoke" d="M160 56 q5 -10 -2 -18" stroke="#b9a8b0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+              <g>
+                <rect x="185" y="74" width="7" height="38" rx="3" fill="#fff"/>
+                <path d="M185 82 h7 M185 94 h7 M185 106 h7" stroke="#79b07e" stroke-width="3"/>
+                <ellipse class="flame" cx="188.5" cy="66" rx="5" ry="9" fill="#ffb347"/>
+                <ellipse class="flame" cx="188.5" cy="68" rx="2.4" ry="4.5" fill="#ffe08a"/>
+                <path class="smoke" d="M188 60 q-5 -10 2 -18" stroke="#b9a8b0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="actions" id="blowActions">
+          <button class="btn primary" id="blowBtn">Задуть свечи и загадать желание ✨</button>
+          <p class="hint">Нажми на кнопку — и желание обязательно сбудется</p>
+        </div>
+        <div class="finale-msg" id="finaleMsg">
+          <div class="kiss-cloud">💋💖💐🎂✨💐💖💋</div>
+          <h2>С 14-летием, моя принцесса.<br>С праздником тебя</h2>
+          <p style="text-align:center">Пусть этот год будет волшебным, тёплым и полным улыбок. Я очень ценю, что ты есть в моей жизни. 💕</p>
+          <div class="actions">
+            <button class="btn ghost" id="replayBtn">Пройти открытку ещё раз 🔁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    <div class="foot-hearts">💐 💕 💗 ✨ 💗 💕 💐</div>
+    <p>Сделано с любовью от <span class="grad-name">кудряшки</span></p>
+  </div>
+</div>
+
+<script>
+/* ================= Навигация по этапам ================= */
+const stages=[...document.querySelectorAll('.stage')];
+const dotsWrap=document.getElementById('dots');
+const total=stages.length;
+for(let i=0;i<total;i++){const d=document.createElement('span');d.className='dot';dotsWrap.appendChild(d);}
+const dots=[...dotsWrap.children];
+let cur=0;
+function render(){
+  stages.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  dots.forEach((d,i)=>{d.classList.toggle('on',i===cur);d.classList.toggle('done',i<cur);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(i){cur=Math.max(0,Math.min(total-1,i));render();}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+  chime();
+  const r=b.getBoundingClientRect();burstKiss(r.left+r.width/2,r.top+r.height/2);
+  go(cur+1);
+}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{chime();go(cur-1);}));
+render();
+
+/* бейджи «Шаг N из 6» на текстовых карточках */
+document.querySelectorAll('.stage').forEach((s,i)=>{
+  if(i===0||i===7)return;
+  const card=s.querySelector('.card');
+  const b=document.createElement('span');
+  b.className='stage-num';
+  b.textContent='💐 Шаг '+i+' из 6';
+  card.appendChild(b);
+});
+
+/* ================= Звук (WebAudio, только после нажатия) ================= */
+let actx=null,muted=false;
+const soundBtn=document.getElementById('soundBtn');
+function ensure(){
+  if(!actx){const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();}
+  if(actx.state==='suspended')actx.resume();
+}
+function tone(f,when,dur,type='sine',vol=.13){
+  if(muted||!actx)return;
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,actx.currentTime+when);
+  g.gain.linearRampToValueAtTime(vol,actx.currentTime+when+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+when+dur);
+  o.connect(g);g.connect(actx.destination);
+  o.start(actx.currentTime+when);o.stop(actx.currentTime+when+dur+.05);
+}
+function chime(){ensure();tone(523.27,0,.18);tone(659.25,.08,.24);}
+function pop(){ensure();tone(880,0,.09,'triangle',.08);}
+function fanfare(){ensure();[523.27,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,i*.12,.32,'sine',.11));}
+soundBtn.addEventListener('click',()=>{
+  muted=!muted;soundBtn.classList.toggle('off',muted);
+  if(!muted){ensure();chime();}
+});
+
+/* ================= Частицы: поцелуйчики и сердечки ================= */
+function particle(x,y,emoji,scale){
+  const k=document.createElement('span');
+  k.className='particle kiss-p';k.textContent=emoji;
+  k.style.left=x+'px';k.style.top=y+'px';
+  document.body.appendChild(k);
+  const ang=-Math.PI/2+(Math.random()-.5)*1.7;
+  const dist=60+Math.random()*90;
+  const dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-40;
+  k.animate([
+    {transform:'translate(-50%,-50%) scale(.6)',opacity:1},
+    {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${scale||1.15}) rotate(${Math.random()*40-20}deg)`,opacity:0}
+  ],{duration:1100+Math.random()*600,easing:'ease-out'}).onfinish=()=>k.remove();
+}
+function burstKiss(x,y){for(let i=0;i<12;i++)setTimeout(()=>particle(x,y,['💋','💗','💕'][i%3],1.15),i*55);}
+
+/* тап по букету = дождь из лепестков */
+const bouquet=document.querySelector('.bouquet');
+if(bouquet)bouquet.addEventListener('click',()=>{
+  pop();
+  const r=bouquet.getBoundingClientRect();
+  const stickers=['🌸','💮','🌹','💖','🌷'];
+  for(let i=0;i<14;i++)setTimeout(()=>particle(r.left+Math.random()*r.width,r.top+Math.random()*r.height,stickers[i%stickers.length],1.25),i*55);
+});
+document.querySelectorAll('[data-kiss]').forEach(b=>b.addEventListener('click',()=>{
+  pop();const r=b.getBoundingClientRect();burstKiss(r.left+r.width/2,r.top);
+}));
+
+/* ================= Чипы-пожелания ================= */
+document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>{
+  c.classList.toggle('lit');pop();
+  const r=c.getBoundingClientRect();particle(r.left+r.width/2,r.top,'❤️',1);
+}));
+
+/* ================= Конфетти ================= */
+const CONF=['#e05a8c','#f0b44c','#79b07e','#f7c4d8','#ffffff','#ec6f9d','#f9a8c4'];
+const CONF_EMOJI=['🎊','⭐','💖','🌸','✨'];
+function confettiBurst(n=120){
+  const cx=innerWidth/2,cy=innerHeight*.35;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('div');
+    p.className='particle confetti-p';
+    if(i%3===0){
+      p.textContent=CONF_EMOJI[i%CONF_EMOJI.length];
+      p.style.background='transparent';p.style.width='auto';p.style.height='auto';p.style.fontSize='17px';
+    }else{
+      p.style.background=CONF[i%CONF.length];
+    }
+    p.style.left=cx+'px';p.style.top=cy+'px';
+    document.body.appendChild(p);
+    const ang=Math.random()*Math.PI*2,sp=3+Math.random()*6;
+    const dx=Math.cos(ang)*sp*22,dy=Math.sin(ang)*sp*16+180;
+    p.animate([
+      {transform:'translate(-50%,-50%) rotate(0deg)',opacity:1},
+      {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random()*540-270}deg)`,opacity:0}
+    ],{duration:1600+Math.random()*900,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove();
+  }
+}
+
+/* ================= Фон: падающие лепестки и сердечки ================= */
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+let W,H;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS=['#f7b8cd','#ef7fa8','#ffffff','#fbd7e6','#f9c9a8'];
+function makePetal(init){
+  return{x:Math.random()*W,y:init?-20-Math.random()*H:Math.random()*H,
+    r:5+Math.random()*7,vy:.5+Math.random()*.9,phase:Math.random()*Math.PI*2,
+    spin:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.02,
+    c:COLORS[(Math.random()*COLORS.length)|0],kind:Math.random()<.13?'heart':Math.random()<.22?'star':'petal'};
+}
+const petals=[];
+for(let i=0;i<38;i++)petals.push(makePetal(true));
+let running=true;
+document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running&&!reduced)requestAnimationFrame(tick);});
+function drawHeart(r,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(0,r*.9);
+  ctx.bezierCurveTo(-r*1.3,0,-r*.7,-r,0,-r*.35);
+  ctx.bezierCurveTo(r*.7,-r,r*1.3,0,0,r*.9);
+  ctx.fill();
+}
+function drawStar(r,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  for(let k=0;k<10;k++){
+    const rr=k%2?r*.45:r;
+    const a=-Math.PI/2+k*Math.PI/5;
+    if(k===0)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);
+    else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);
+  }
+  ctx.closePath();ctx.fill();
+}
+function tick(){
+  if(!running)return;
+  ctx.clearRect(0,0,W,H);
+  for(const p of petals){
+    p.y+=p.vy;p.phase+=.01;p.spin+=p.vr;p.x+=Math.sin(p.phase)*.5;
+    if(p.y>H+24){Object.assign(p,makePetal(false));p.y=-20;}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin);ctx.globalAlpha=.75;
+    if(p.kind==='heart')drawHeart(p.r*1.1,p.c);
+    else if(p.kind==='star')drawStar(p.r*.9,'#f6c453');
+    else{ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(0,0,p.r*.62,p.r,0,0,Math.PI*2);ctx.fill();}
+    ctx.restore();
+  }
+  requestAnimationFrame(tick);
+}
+if(!reduced)requestAnimationFrame(tick);
+else{ctx.fillStyle='rgba(247,184,208,.45)';for(let i=0;i<18;i++){ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,4+Math.random()*5,0,Math.PI*2);ctx.fill();}}
+
+/* ================= Торт: задувание свечей ================= */
+const candles=document.getElementById('candles');
+const blowBtn=document.getElementById('blowBtn');
+const finaleMsg=document.getElementById('finaleMsg');
+const replayBtn=document.getElementById('replayBtn');
+let blown=false;
+blowBtn.addEventListener('click',()=>{
+  if(blown)return;blown=true;
+  candles.classList.add('out');
+  fanfare();
+  setTimeout(()=>{
+    confettiBurst(170);
+    finaleMsg.classList.add('show');
+    for(let i=0;i<6;i++)setTimeout(()=>burstKiss(innerWidth*(.3+Mathrandom()*.4),innerHeight*.35),i*180);
+  },650);
+  blowBtn.style.display='none';
+});
+replayBtn.addEventListener('click',()=>{
+  blown=false;candles.classList.remove('out');finaleMsg.classList.remove('show');
+  blowBtn.style.display='';go(0);chime();
+});
+</script>
+</body>
+</html>
